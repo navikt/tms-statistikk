@@ -10,12 +10,17 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      time: "08:00"
+      timezone: "Europe/Oslo"
     groups:
       github:
         patterns:
           - "*"
     cooldown:
       default-days: 3
+    labels:
+      - github-actions
+      - tms-backend
 
   - package-ecosystem: "gradle"
     directory: "/"
@@ -23,21 +28,15 @@ updates:
       - nav-maven
     schedule:
       interval: "weekly"
+      time: "08:00"
+      timezone: "Europe/Oslo"
     groups:
-      central-admin:
+      min-side-catalog:
         patterns:
-          - "no.nav.tms:*"
-      internal:
+          - "no.nav.tms:tms-dependency-admin:*"
+      gradle-wrapper:
         patterns:
-          - "io.ktor:*"
-        update-types:
-          - "minor"
-          - "patch"
-      gradle-major:
-        patterns:
-          - "*"
-        update-types:
-          - "major"
+          - "gradle-wrapper"
     labels:
-      - gradle
-      - dependencies
+      - gradle-dependency
+      - tms-backend
